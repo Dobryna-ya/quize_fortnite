@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Победа! Ты набрал достаточно правильных ответов в Fortnite Квизе. Узнай свой результат и сыграй ещё раз.">
+  <title>Победа! — Fortnite Квиз</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="win" class="d-flex flex-column min-vh-100 bg-dark text-light" style="font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;">
+  <!-- Навигация -->
+  <nav class="navbar navbar-dark py-3" aria-label="Основная навигация">
+    <div class="container">
+      <a class="navbar-brand d-inline-flex align-items-center gap-2 m-0" href="index.html" aria-label="Fortnite Квиз — на главную">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-warning text-dark p-2" aria-hidden="true">
+          <i class="bi bi-lightning-charge-fill fs-5 lh-1"></i>
+        </span>
+        <span class="fw-bold text-white" style="font-family: 'Unbounded', sans-serif; font-size: .95rem; letter-spacing: -.02em;">FORTNITE <span class="text-warning">КВИЗ</span></span>
+      </a>
+      <span class="badge rounded-pill text-bg-warning px-3 py-2 fw-bold">
+        <i class="bi bi-trophy-fill me-2" aria-hidden="true"></i>Победа
+      </span>
+    </div>
+  </nav>
+  <main class="container flex-grow-1 py-3 py-lg-4" style="max-width: 68rem;">
+    <section class="bg-warning bg-gradient rounded-5 p-4 p-md-5 shadow-lg text-dark position-relative overflow-hidden" aria-labelledby="result-title">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-7 text-center text-lg-start">
+          <span class="badge rounded-pill text-bg-dark fs-6 fw-semibold px-3 py-2 mb-4">
+            <i class="bi bi-stars text-warning me-2" aria-hidden="true"></i>Матч завершён · победа
+          </span>
+          <h1 id="result-title" class="display-1 fw-bolder lh-1 mb-4" style="font-family: 'Unbounded', sans-serif; letter-spacing: -.055em;">
+            Победа!
+          </h1>
+          <p id="result-message" class="lead fw-semibold mb-4 pe-lg-4">
+            Ты прошёл порог победы и показал отличное знание Fortnite.
+          </p>
+          <!-- Итоговый счёт -->
+          <div class="bg-white bg-opacity-75 rounded-4 p-3 p-sm-4 mb-4" style="backdrop-filter: blur(.5rem);">
+            <div class="d-flex flex-wrap align-items-end justify-content-center justify-content-lg-start gap-2 mb-3">
+              <span class="text-uppercase small fw-bold opacity-75 align-self-center me-2">Твой результат</span>
+              <span id="result-score" class="fw-bolder lh-1" style="font-family: 'Unbounded', sans-serif; font-size: clamp(2.8rem, 6vw, 4rem); letter-spacing: -.05em;">—</span>
+              <span class="fs-4 fw-bold lh-1 pb-1">/ <span id="result-total">10</span></span>
+              <span class="badge rounded-pill text-bg-success ms-sm-2 mb-1 px-3 py-2">
+                <i class="bi bi-check2-circle me-1" aria-hidden="true"></i><span id="result-percent">—</span>
+              </span>
+            </div>
+            <div id="result-progress" class="progress rounded-pill bg-dark bg-opacity-10" role="progressbar" aria-label="Правильных ответов" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" style="height: .875rem;">
+              <div id="result-bar" class="progress-bar bg-success bg-gradient rounded-pill" style="width: 0%;"></div>
+            </div>
+            <div class="d-flex flex-wrap justify-content-between gap-2 small fw-semibold mt-3">
+              <span><i class="bi bi-flag-fill me-2" aria-hidden="true"></i>Порог победы: 7 из 10</span>
+              <span><i class="bi bi-stars me-2" aria-hidden="true"></i>Можно лучше: на 10 из 10</span>
+            </div>
+          </div>
+          <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+            <a href="quiz.html" class="btn btn-dark btn-lg rounded-pill fw-bold px-4 py-3">
+              <i class="bi bi-arrow-repeat me-2 text-warning" aria-hidden="true"></i>Сыграть ещё раз
+            </a>
+            <a href="index.html" class="btn btn-outline-dark btn-lg rounded-pill fw-bold px-4 py-3">
+              На главную
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <!-- Оригинальная иллюстрация: победный кубок -->
+          <svg viewBox="0 0 460 470" class="img-fluid w-100 h-auto d-block mx-auto" role="img" aria-labelledby="cup-art-title cup-art-desc" style="max-height: 30rem;">
+            <title id="cup-art-title">Победный кубок с молнией</title>
+            <desc id="cup-art-desc">Золотой кубок с синей молнией на чаше, под ним лавровые ветви, а вокруг сияют звёзды и цветные конфетти.</desc>
+            <defs>
+              <linearGradient id="cupGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff6ba"/>
+                <stop offset=".42" stop-color="#ffc107"/>
+                <stop offset="1" stop-color="#fd7e14"/>
+              </linearGradient>
+              <linearGradient id="cupOrange" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fd7e14"/>
+                <stop offset="1" stop-color="#c64806"/>
+              </linearGradient>
+            </defs>
+            <!-- Сияние за кубком -->
+            <circle cx="230" cy="207" r="178" fill="#ffffff" opacity=".33"/>
+            <circle cx="230" cy="207" r="165" fill="none" stroke="#16194f" stroke-width="4" stroke-dasharray="3 17" stroke-linecap="round" opacity=".45"/>
+            <!-- Конфетти -->
+            <g stroke="#16194f" stroke-width="6" stroke-linecap="round" fill="none">
+              <path d="M80 120 l12 14 M380 110 l-12 14" stroke="#6610f2"/>
+              <path d="M61 285 l12 -7 M396 286 l-12 -7" stroke="#0d6efd"/>
+              <path d="M95 382 l15 -5 M369 387 l-15 -5" stroke="#ffc107"/>
+            </g>
+            <circle cx="111" cy="182" r="7" fill="#6610f2"/>
+            <circle cx="363" cy="182" r="6" fill="#0d6efd"/>
+            <circle cx="127" cy="348" r="6" fill="#0d6efd"/>
+            <circle cx="337" cy="351" r="7" fill="#6610f2"/>
+            <g fill="#16194f">
+              <path d="M217 37 Q217 56 198 56 Q217 56 217 75 Q217 56 236 56 Q217 56 217 37 Z"/>
+              <path d="M75 240 Q75 256 59 256 Q75 256 75 272 Q75 256 91 256 Q75 256 75 240 Z" fill="#ffffff"/>
+              <path d="M386 243 Q386 258 371 258 Q386 258 386 273 Q386 258 401 258 Q386 258 386 243 Z" fill="#ffffff"/>
+              <path d="M289 70 l6 15 15 6 -15 6 -6 15 -6 -15 -15 -6 15 -6 Z" fill="#6610f2"/>
+            </g>
+            <!-- Ручки кубка -->
+            <g fill="none" stroke="#16194f" stroke-width="13" stroke-linecap="round">
+              <path d="M155 139 C95 128 87 197 154 210"/>
+              <path d="M305 139 C365 128 373 197 306 210"/>
+            </g>
+            <g fill="none" stroke="url(#cupGold)" stroke-width="6" stroke-linecap="round">
+              <path d="M155 139 C95 128 87 197 154 210"/>
+              <path d="M305 139 C365 128 373 197 306 210"/>
+            </g>
+            <!-- Чаша -->
+            <path d="M143 112 H317 V169 C317 241 272 278 230 281 C188 278 143 241 143 169 Z" fill="url(#cupGold)" stroke="#16194f" stroke-width="10" stroke-linejoin="round"/>
+            <path d="M169 140 V168 C169 203 185 228 206 243" fill="none" stroke="#ffffff" stroke-width="11" stroke-linecap="round" opacity=".58"/>
+            <path d="M143 112 H317" fill="none" stroke="#16194f" stroke-width="14" stroke-linecap="round"/>
+            <path d="M143 112 H317" fill="none" stroke="#fff6ba" stroke-width="6" stroke-linecap="round"/>
+            <!-- Молния на чаше -->
+            <path d="M244 130 L190 205 H225 L209 262 L274 179 H237 Z" fill="#0d6efd" stroke="#16194f" stroke-width="9" stroke-linejoin="round"/>
+            <path d="M242 139 L203 192" fill="none" stroke="#6ea8fe" stroke-width="5" stroke-linecap="round"/>
+            <!-- Ножка и подставка -->
+            <rect x="211" y="272" width="38" height="42" rx="10" fill="url(#cupOrange)" stroke="#16194f" stroke-width="9"/>
+            <rect x="202" y="306" width="56" height="21" rx="10" fill="url(#cupGold)" stroke="#16194f" stroke-width="9"/>
+            <path d="M175 327 H285 L303 361 Q306 370 295 370 H165 Q154 370 157 361 Z" fill="#16194f" stroke="#16194f" stroke-width="8" stroke-linejoin="round"/>
+            <rect x="196" y="339" width="68" height="27" rx="8" fill="#ffc107" stroke="#16194f" stroke-width="7"/>
+            <circle cx="230" cy="352" r="6" fill="#0d6efd"/>
+            <ellipse cx="230" cy="391" rx="117" ry="13" fill="#16194f" opacity=".2"/>
+            <!-- Лавровые ветви -->
+            <g fill="none" stroke="#0f5132" stroke-width="6" stroke-linecap="round">
+              <path d="M208 365 C152 364 109 332 94 287"/>
+              <path d="M252 365 C308 364 351 332 366 287"/>
+            </g>
+            <g fill="#198754" stroke="#16194f" stroke-width="4">
+              <ellipse cx="133" cy="342" rx="19" ry="8" transform="rotate(28 133 342)"/>
+              <ellipse cx="110" cy="314" rx="18" ry="8" transform="rotate(50 110 314)"/>
+              <ellipse cx="106" cy="352" rx="16" ry="7" transform="rotate(-20 106 352)"/>
+              <ellipse cx="327" cy="342" rx="19" ry="8" transform="rotate(-28 327 342)"/>
+              <ellipse cx="350" cy="314" rx="18" ry="8" transform="rotate(-50 350 314)"/>
+              <ellipse cx="354" cy="352" rx="16" ry="7" transform="rotate(20 354 352)"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <p class="text-center text-white-50 small mt-4 mb-0">
+      <i class="bi bi-shield-check text-success me-2" aria-hidden="true"></i>Результат засчитан: ты набрал не меньше 7 правильных ответов.
+    </p>
+  </main>
+  <footer class="mt-auto border-top border-secondary border-opacity-25 py-4">
+    <div class="container text-center small text-white-50">
+      <p class="mb-1">Неофициальный фанатский квиз для проверки знаний.</p>
+      <p class="mb-0">Fortnite — товарный знак Epic Games.</p>
+    </div>
+  </footer>
+</body>
+</html>

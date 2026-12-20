@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Пока не победа. Посмотри свой результат в Fortnite Квизе и попробуй ещё раз: для победы нужно 7 правильных ответов из 10.">
+  <title>Пока не победа — Fortnite Квиз</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <script src="script.js" defer></script>
+</head>
+<body data-page="lose" class="d-flex flex-column min-vh-100 bg-dark text-light" style="font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;">
+  <!-- Навигация -->
+  <nav class="navbar navbar-dark py-3" aria-label="Основная навигация">
+    <div class="container">
+      <a class="navbar-brand d-inline-flex align-items-center gap-2 m-0" href="index.html" aria-label="Fortnite Квиз — на главную">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-warning text-dark p-2" aria-hidden="true">
+          <i class="bi bi-lightning-charge-fill fs-5 lh-1"></i>
+        </span>
+        <span class="fw-bold text-white" style="font-family: 'Unbounded', sans-serif; font-size: .95rem; letter-spacing: -.02em;">FORTNITE <span class="text-warning">КВИЗ</span></span>
+      </a>
+      <span class="badge rounded-pill bg-info-subtle text-info-emphasis border border-info border-opacity-25 px-3 py-2 fw-bold">
+        <i class="bi bi-arrow-counterclockwise me-2" aria-hidden="true"></i>Нужен реванш
+      </span>
+    </div>
+  </nav>
+  <main class="container flex-grow-1 py-3 py-lg-4" style="max-width: 68rem;">
+    <section class="bg-primary-subtle rounded-5 p-4 p-md-5 shadow-lg border border-primary border-opacity-25 position-relative overflow-hidden" aria-labelledby="result-title">
+      <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-7 text-center text-lg-start">
+          <span class="badge rounded-pill bg-dark text-info border border-info border-opacity-25 fs-6 fw-semibold px-3 py-2 mb-4">
+            <i class="bi bi-cloud-lightning-rain-fill me-2" aria-hidden="true"></i>Матч завершён · поражение
+          </span>
+          <h1 id="result-title" class="display-2 fw-bolder lh-1 mb-4" style="font-family: 'Unbounded', sans-serif; letter-spacing: -.045em;">
+            Пока не<br class="d-none d-md-inline"> победа.
+          </h1>
+          <p id="result-message" class="lead text-info-emphasis fw-semibold mb-4 pe-lg-4">
+            До победы не хватило нескольких правильных ответов. Попробуй ещё раз — вопросы и варианты перемешаются.
+          </p>
+          <!-- Итоговый счёт -->
+          <div class="bg-dark bg-opacity-75 border border-info border-opacity-25 rounded-4 p-3 p-sm-4 mb-4">
+            <div class="d-flex flex-wrap align-items-end justify-content-center justify-content-lg-start gap-2 mb-3">
+              <span class="text-uppercase small fw-bold text-white-50 align-self-center me-2">Твой результат</span>
+              <span id="result-score" class="fw-bolder lh-1 text-info-emphasis" style="font-family: 'Unbounded', sans-serif; font-size: clamp(2.8rem, 6vw, 4rem); letter-spacing: -.05em;">—</span>
+              <span class="fs-4 fw-bold lh-1 pb-1 text-white">/ <span id="result-total">10</span></span>
+              <span class="badge rounded-pill bg-info-subtle text-info-emphasis ms-sm-2 mb-1 px-3 py-2">
+                <i class="bi bi-graph-up-arrow me-1" aria-hidden="true"></i><span id="result-percent">—</span>
+              </span>
+            </div>
+            <div id="result-progress" class="progress rounded-pill bg-secondary bg-opacity-25" role="progressbar" aria-label="Правильных ответов" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" style="height: .875rem;">
+              <div id="result-bar" class="progress-bar bg-info bg-gradient rounded-pill" style="width: 0%;"></div>
+            </div>
+            <div class="d-flex flex-wrap justify-content-between gap-2 small fw-semibold mt-3">
+              <span class="text-white"><i class="bi bi-flag-fill me-2 text-info-emphasis" aria-hidden="true"></i>Для победы нужно: 7 из 10</span>
+              <span class="text-white"><i class="bi bi-lightning-charge-fill me-2 text-warning" aria-hidden="true"></i>Не хватило: <span id="result-gap">—</span></span>
+            </div>
+          </div>
+          <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start">
+            <a href="quiz.html" class="btn btn-warning btn-lg rounded-pill fw-bold px-4 py-3 text-dark">
+              <i class="bi bi-arrow-repeat me-2" aria-hidden="true"></i>Сыграть ещё раз
+            </a>
+            <a href="index.html" class="btn btn-outline-light btn-lg rounded-pill fw-bold px-4 py-3">
+              На главную
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-5">
+          <!-- Оригинальная иллюстрация: карта возрождения и ещё одна попытка -->
+          <svg viewBox="0 0 460 470" class="img-fluid w-100 h-auto d-block mx-auto" role="img" aria-labelledby="reboot-art-title reboot-art-desc" style="max-height: 30rem;">
+            <title id="reboot-art-title">Карта возрождения</title>
+            <desc id="reboot-art-desc">Наклонённая голубая карта возрождения с молнией, вокруг неё круговая стрелка, звёзды и капли дождя — знак того, что можно попробовать снова.</desc>
+            <defs>
+              <linearGradient id="cardBlue" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#6edff6"/>
+                <stop offset=".5" stop-color="#0dcaf0"/>
+                <stop offset="1" stop-color="#0a58ca"/>
+              </linearGradient>
+              <linearGradient id="cardShine" x1="0" y1="0" x2=".6" y2="1">
+                <stop offset="0" stop-color="#ffffff" stop-opacity=".65"/>
+                <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <!-- Сияние -->
+            <circle cx="230" cy="222" r="172" fill="#0dcaf0" opacity=".13"/>
+            <circle cx="230" cy="222" r="170" fill="none" stroke="#6edff6" stroke-width="3" stroke-dasharray="3 18" stroke-linecap="round" opacity=".55"/>
+            <!-- Круговая стрелка «ещё попытка» -->
+            <g fill="none" stroke="#ffc107" stroke-width="12" stroke-linecap="round">
+              <path d="M92 142 A166 166 0 0 1 371 122"/>
+              <path d="M373 322 A166 166 0 0 1 92 305"/>
+            </g>
+            <path d="M345 95 L388 130 L337 141 Z" fill="#ffc107" stroke="#16194f" stroke-width="6" stroke-linejoin="round"/>
+            <path d="M115 348 L72 313 L123 302 Z" fill="#ffc107" stroke="#16194f" stroke-width="6" stroke-linejoin="round"/>
+            <!-- Дождь и звёзды -->
+            <g stroke="#6edff6" stroke-width="6" stroke-linecap="round" fill="none" opacity=".75">
+              <path d="M66 185 l-9 20 M390 193 l-9 20 M78 359 l-9 20 M381 363 l-9 20 M51 302 l-7 16 M408 263 l-7 16"/>
+            </g>
+            <g fill="#ffc107">
+              <path d="M71 105 Q71 126 50 126 Q71 126 71 147 Q71 126 92 126 Q71 126 71 105 Z"/>
+              <path d="M378 221 Q378 237 362 237 Q378 237 378 253 Q378 237 394 237 Q378 237 378 221 Z" fill="#6edff6"/>
+              <path d="M220 45 l5 13 13 5 -13 5 -5 13 -5 -13 -13 -5 13 -5 Z" fill="#ffffff"/>
+              <circle cx="119" cy="222" r="6" fill="#6edff6"/>
+              <circle cx="341" cy="383" r="6"/>
+            </g>
+            <!-- Тень -->
+            <ellipse cx="235" cy="413" rx="142" ry="17" fill="#020b21" opacity=".45"/>
+            <!-- Карта возрождения -->
+            <g transform="rotate(-10 230 235)">
+              <rect x="117" y="100" width="230" height="292" rx="28" fill="#020b21" stroke="#16194f" stroke-width="11"/>
+              <rect x="108" y="87" width="230" height="292" rx="28" fill="url(#cardBlue)" stroke="#16194f" stroke-width="10"/>
+              <path d="M139 103 H307 Q324 103 324 122 V173 C262 132 189 112 122 116 Q133 102 139 103 Z" fill="url(#cardShine)"/>
+              <!-- Уголки карты -->
+              <g stroke="#020b21" stroke-width="7" stroke-linecap="round" opacity=".5">
+                <path d="M144 134 v-16 h16 M302 134 v-16 h-16 M144 333 v16 h16 M302 333 v16 h-16"/>
+              </g>
+              <!-- Знак молнии -->
+              <circle cx="223" cy="218" r="71" fill="#031633" fill-opacity=".45" stroke="#9eeaf9" stroke-opacity=".35" stroke-width="4"/>
+              <path d="M241 154 L181 232 H217 L201 286 L272 203 H234 Z" fill="#ffc107" stroke="#16194f" stroke-width="9" stroke-linejoin="round"/>
+              <path d="M238 165 L193 222" fill="none" stroke="#fff6ba" stroke-width="5" stroke-linecap="round"/>
+              <!-- Подпись карты -->
+              <rect x="150" y="310" width="146" height="30" rx="15" fill="#031633" fill-opacity=".55" stroke="#6edff6" stroke-opacity=".45" stroke-width="3"/>
+              <text x="223" y="331" text-anchor="middle" fill="#ffffff" font-family="Manrope, Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="2">REBOOT</text>
+            </g>
+            <!-- Блики -->
+            <g fill="#ffffff" opacity=".75">
+              <circle cx="352" cy="119" r="5"/>
+              <circle cx="100" cy="239" r="4"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+    <p class="text-center text-white-50 small mt-4 mb-0">
+      <i class="bi bi-arrow-repeat text-warning me-2" aria-hidden="true"></i>Следующая попытка может изменить всё: для победы достаточно 7 правильных ответов.
+    </p>
+  </main>
+  <footer class="mt-auto border-top border-secondary border-opacity-25 py-4">
+    <div class="container text-center small text-white-50">
+      <p class="mb-1">Неофициальный фанатский квиз для проверки знаний.</p>
+      <p class="mb-0">Fortnite — товарный знак Epic Games.</p>
+    </div>
+  </footer>
+</body>
+</html>

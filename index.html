@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru" data-bs-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Fortnite Квиз: 10 вопросов об игре, её режимах и правилах. Набери 7 правильных ответов и забери победу!">
+  <title>Fortnite Квиз — проверь свои знания</title>
+  <!-- Шрифты и оформление загружаются с CDN. Собственного CSS-файла в проекте нет. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+</head>
+<body class="d-flex flex-column min-vh-100 bg-dark text-light" style="font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', sans-serif;">
+  <!-- Навигация -->
+  <nav class="navbar navbar-dark py-3" aria-label="Основная навигация">
+    <div class="container">
+      <a class="navbar-brand d-inline-flex align-items-center gap-2 m-0" href="index.html" aria-label="Fortnite Квиз — на главную">
+        <span class="d-inline-flex align-items-center justify-content-center rounded-3 bg-warning text-dark p-2" aria-hidden="true">
+          <i class="bi bi-lightning-charge-fill fs-5 lh-1"></i>
+        </span>
+        <span class="fw-bold text-white" style="font-family: 'Unbounded', sans-serif; font-size: .95rem; letter-spacing: -.02em;">FORTNITE <span class="text-warning">КВИЗ</span></span>
+      </a>
+      <div class="d-flex align-items-center gap-2 gap-sm-3">
+        <a class="btn btn-link link-light link-offset-2 link-underline-opacity-0 link-underline-opacity-50-hover text-decoration-none fw-semibold px-2 d-none d-sm-inline-block" href="#about">О квизе</a>
+        <a class="btn btn-warning rounded-pill fw-bold px-3 px-sm-4" href="quiz.html">Начать квиз</a>
+      </div>
+    </div>
+  </nav>
+  <main id="main" class="flex-grow-1">
+    <!-- Стартовый экран -->
+    <section class="container pt-2 pt-lg-3 pb-4 pb-lg-5" aria-labelledby="hero-title">
+      <div class="bg-warning bg-gradient rounded-5 p-4 p-md-5 shadow-lg text-dark position-relative overflow-hidden">
+        <div class="row align-items-center g-4 g-lg-5 position-relative">
+          <div class="col-lg-6 text-center text-lg-start">
+            <span class="badge rounded-pill text-bg-dark fs-6 fw-semibold px-3 py-2 mb-4">
+              <i class="bi bi-controller text-warning me-2" aria-hidden="true"></i>10 вопросов · без таймера
+            </span>
+            <h1 id="hero-title" class="display-2 fw-bolder lh-1 mb-4" style="font-family: 'Unbounded', sans-serif; letter-spacing: -.045em;">
+              Насколько хорошо ты знаешь <span class="text-bg-primary d-inline-block px-2 rounded-3">Fortnite?</span>
+            </h1>
+            <p class="lead fw-semibold mb-4 pe-lg-3">
+              Проверь, что ты знаешь об игре, её режимах и правилах. Набери <strong>7 правильных ответов из 10</strong> — и победа твоя.
+            </p>
+            <div class="d-flex flex-column flex-sm-row gap-3 justify-content-center justify-content-lg-start mb-4">
+              <a href="quiz.html" class="btn btn-dark btn-lg rounded-pill fw-bold px-4 py-3 d-inline-flex align-items-center justify-content-center gap-2">
+                <i class="bi bi-lightning-charge-fill text-warning fs-4" aria-hidden="true"></i>Начать квиз
+              </a>
+              <a href="#about" class="btn btn-outline-dark btn-lg rounded-pill fw-bold px-4 py-3">
+                Как всё устроено <i class="bi bi-arrow-down ms-1" aria-hidden="true"></i>
+              </a>
+            </div>
+            <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-3 small fw-bold">
+              <span><i class="bi bi-check-circle-fill text-primary me-1" aria-hidden="true"></i>4 варианта ответа</span>
+              <span><i class="bi bi-check-circle-fill text-primary me-1" aria-hidden="true"></i>Разбор после матча</span>
+            </div>
+          </div>
+          <!-- Оригинальная иллюстрация: автобус сражений на воздушном шаре -->
+          <div class="col-lg-6">
+            <svg viewBox="0 0 620 540" class="img-fluid w-100 h-auto d-block mx-auto" role="img" aria-labelledby="bus-art-title bus-art-desc" style="max-height: 34rem;">
+              <title id="bus-art-title">Автобус сражений в небе</title>
+              <desc id="bus-art-desc">Синий автобус сражений летит под разноцветным воздушным шаром, а вокруг него сияют звёзды и дует попутный ветер.</desc>
+              <defs>
+                <linearGradient id="busPaint" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#2b7bff"/>
+                  <stop offset="1" stop-color="#0a58ca"/>
+                </linearGradient>
+                <clipPath id="balloonClip">
+                  <path d="M330 24 C402 24 456 80 456 151 C456 210 397 247 363 281 L297 281 C263 247 204 210 204 151 C204 80 258 24 330 24 Z"/>
+                </clipPath>
+                <clipPath id="busClip">
+                  <path d="M86 410 Q76 410 74 398 L74 374 Q76 350 104 348 L447 348 Q484 349 501 378 L530 408 Q546 414 548 430 L548 443 Q548 455 535 455 L497 455 A41 41 0 0 0 415 455 L203 455 A41 41 0 0 0 121 455 L98 455 Q78 455 76 440 Z"/>
+                </clipPath>
+              </defs>
+              <!-- Воздушные штрихи и сияние -->
+              <circle cx="326" cy="185" r="222" fill="#ffffff" opacity=".24"/>
+              <circle cx="326" cy="185" r="237" fill="none" stroke="#16194f" stroke-opacity=".18" stroke-width="5" stroke-dasharray="2 22" stroke-linecap="round"/>
+              <g fill="#16194f" opacity=".85">
+                <path d="M84 56 Q84 78 62 78 Q84 78 84 100 Q84 78 106 78 Q84 78 84 56 Z"/>
+                <path d="M556 326 Q556 342 540 342 Q556 342 556 358 Q556 342 572 342 Q556 342 556 326 Z" fill="#6610f2"/>
+                <circle cx="536" cy="75" r="7"/>
+                <circle cx="109" cy="276" r="6" fill="#6610f2"/>
+                <circle cx="572" cy="133" r="5"/>
+              </g>
+              <g stroke="#6610f2" stroke-width="7" stroke-linecap="round" fill="none" opacity=".75">
+                <path d="M44 143 H72 M34 161 H67 M520 206 H551"/>
+                <path d="M512 388 H541 M523 407 H560" stroke="#0a58ca"/>
+                <path d="M40 399 H74 M55 417 H78" stroke="#16194f" opacity=".6"/>
+              </g>
+              <!-- Тень под автобусом -->
+              <ellipse cx="311" cy="506" rx="240" ry="17" fill="#16194f" opacity=".2"/>
+              <!-- Тросы -->
+              <g stroke="#16194f" stroke-width="7" stroke-linecap="round" fill="none">
+                <path d="M302 290 L178 339 M314 293 L248 340 M346 293 L402 340 M358 290 L466 339"/>
+              </g>
+              <!-- Воздушный шар -->
+              <g>
+                <path d="M330 24 C402 24 456 80 456 151 C456 210 397 247 363 281 L297 281 C263 247 204 210 204 151 C204 80 258 24 330 24 Z" fill="#6610f2"/>
+                <g clip-path="url(#balloonClip)">
+                  <ellipse cx="411" cy="148" rx="48" ry="172" fill="#0dcaf0"/>
+                  <ellipse cx="330" cy="151" rx="61" ry="165" fill="#0d6efd"/>
+                  <path d="M206 168 Q330 202 454 168" fill="none" stroke="#ffc107" stroke-width="25"/>
+                  <path d="M206 168 Q330 202 454 168" fill="none" stroke="#16194f" stroke-opacity=".2" stroke-width="33" stroke-dasharray="2 18" stroke-linecap="round"/>
+                  <path d="M244 112 C260 76 291 51 322 45" fill="none" stroke="#ffffff" stroke-width="13" stroke-linecap="round" opacity=".8"/>
+                </g>
+                <path d="M330 24 C402 24 456 80 456 151 C456 210 397 247 363 281 L297 281 C263 247 204 210 204 151 C204 80 258 24 330 24 Z" fill="none" stroke="#16194f" stroke-width="10" stroke-linejoin="round"/>
+                <rect x="297" y="273" width="66" height="22" rx="11" fill="#ffc107" stroke="#16194f" stroke-width="8"/>
+                <g fill="#ffffff" opacity=".8">
+                  <circle cx="244" cy="196" r="5"/>
+                  <circle cx="423" cy="200" r="4"/>
+                  <circle cx="367" cy="71" r="4"/>
+                </g>
+              </g>
+              <!-- Крыша и багажник автобуса -->
+              <rect x="116" y="321" width="354" height="28" rx="14" fill="#16194f" stroke="#16194f" stroke-width="8"/>
+              <rect x="135" y="331" width="24" height="8" rx="4" fill="#ffc107"/>
+              <rect x="175" y="331" width="24" height="8" rx="4" fill="#ffc107"/>
+              <rect x="388" y="331" width="24" height="8" rx="4" fill="#ffc107"/>
+              <rect x="428" y="331" width="24" height="8" rx="4" fill="#ffc107"/>
+              <!-- Кузов -->
+              <path d="M86 410 Q76 410 74 398 L74 374 Q76 350 104 348 L447 348 Q484 349 501 378 L530 408 Q546 414 548 430 L548 443 Q548 455 535 455 L497 455 A41 41 0 0 0 415 455 L203 455 A41 41 0 0 0 121 455 L98 455 Q78 455 76 440 Z" fill="url(#busPaint)" stroke="#16194f" stroke-width="10" stroke-linejoin="round"/>
+              <g clip-path="url(#busClip)">
+                <path d="M74 412 H550" stroke="#ffc107" stroke-width="10"/>
+                <path d="M74 425 H550" stroke="#16194f" stroke-width="4" opacity=".45"/>
+                <path d="M92 358 H438" stroke="#6ea8fe" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+                <circle cx="81" cy="365" r="44" fill="#ffffff" opacity=".1"/>
+              </g>
+              <!-- Окна -->
+              <g fill="#9eeaf9" stroke="#16194f" stroke-width="6">
+                <rect x="97" y="369" width="67" height="32" rx="8"/>
+                <rect x="177" y="369" width="67" height="32" rx="8"/>
+                <rect x="257" y="369" width="67" height="32" rx="8"/>
+                <rect x="337" y="369" width="67" height="32" rx="8"/>
+                <path d="M448 369 H464 Q482 371 495 391 L500 396 H448 Z" stroke-linejoin="round"/>
+              </g>
+              <g fill="#ffffff" opacity=".65">
+                <path d="M113 375 H124 L111 395 H100 Z M193 375 H204 L191 395 H180 Z M273 375 H284 L271 395 H260 Z M353 375 H364 L351 395 H340 Z"/>
+              </g>
+              <!-- Надпись на борту -->
+              <text x="310" y="444" text-anchor="middle" fill="#ffffff" font-family="Manrope, Arial, sans-serif" font-size="21" font-weight="800" letter-spacing="2.2">BATTLE BUS</text>
+              <!-- Фары и бампер -->
+              <rect x="79" y="422" width="14" height="24" rx="7" fill="#fd7e14" stroke="#16194f" stroke-width="5"/>
+              <circle cx="525" cy="433" r="13" fill="#ffc107" stroke="#16194f" stroke-width="6"/>
+              <circle cx="525" cy="433" r="4" fill="#ffffff"/>
+              <rect x="515" y="447" width="37" height="13" rx="6" fill="#9eeaf9" stroke="#16194f" stroke-width="5"/>
+              <!-- Колёса -->
+              <g stroke="#16194f" stroke-width="8">
+                <circle cx="162" cy="454" r="35" fill="#212529"/>
+                <circle cx="457" cy="454" r="35" fill="#212529"/>
+              </g>
+              <g stroke="#16194f" stroke-width="5">
+                <circle cx="162" cy="454" r="15" fill="#dee2e6"/>
+                <circle cx="457" cy="454" r="15" fill="#dee2e6"/>
+              </g>
+              <circle cx="162" cy="454" r="5" fill="#ffc107"/>
+              <circle cx="457" cy="454" r="5" fill="#ffc107"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- Коротко о правилах -->
+    <section id="about" class="container pb-5" aria-labelledby="about-title">
+      <div class="row align-items-end g-3 mb-4">
+        <div class="col-md-8">
+          <p class="text-warning fw-bold mb-2"><i class="bi bi-info-circle me-2" aria-hidden="true"></i>Перед стартом</p>
+          <h2 id="about-title" class="display-5 fw-bold lh-1 mb-0" style="font-family: 'Unbounded', sans-serif; letter-spacing: -.035em;">Как проходит матч</h2>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <p class="text-white-50 mb-0">Три правила — и можно прыгать.</p>
+        </div>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <article class="card h-100 bg-body-tertiary border-secondary border-opacity-25 rounded-4 shadow-sm">
+            <div class="card-body p-4">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-4 bg-warning text-dark p-3 mb-4" aria-hidden="true">
+                <i class="bi bi-patch-question-fill fs-2 lh-1"></i>
+              </span>
+              <h3 class="h4 fw-bold mb-3">10 вопросов</h3>
+              <p class="text-white-50 mb-0">В каждом вопросе четыре варианта, но верный только один. Порядок вопросов и ответов меняется при каждой попытке.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="card h-100 bg-body-tertiary border-secondary border-opacity-25 rounded-4 shadow-sm">
+            <div class="card-body p-4">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-4 bg-primary text-white p-3 mb-4" aria-hidden="true">
+                <i class="bi bi-trophy-fill fs-2 lh-1"></i>
+              </span>
+              <h3 class="h4 fw-bold mb-3">7 из 10 — победа</h3>
+              <p class="text-white-50 mb-0">Наберёшь семь точных ответов — попадёшь на экран победы. Меньше — увидишь экран реванша и разбор всех вопросов.</p>
+            </div>
+          </article>
+        </div>
+        <div class="col-md-4">
+          <article class="card h-100 bg-body-tertiary border-secondary border-opacity-25 rounded-4 shadow-sm">
+            <div class="card-body p-4">
+              <span class="d-inline-flex align-items-center justify-content-center rounded-4 bg-info text-dark p-3 mb-4" aria-hidden="true">
+                <i class="bi bi-stopwatch-fill fs-2 lh-1"></i>
+              </span>
+              <h3 class="h4 fw-bold mb-3">Без таймера</h3>
+              <p class="text-white-50 mb-0">Думай спокойно: время не ограничено. После каждого ответа сразу увидишь правильный вариант и короткое объяснение.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="mt-auto border-top border-secondary border-opacity-25 py-4">
+    <div class="container text-center small text-white-50">
+      <p class="mb-1">Неофициальный фанатский квиз для проверки знаний.</p>
+      <p class="mb-0">Fortnite — товарный знак Epic Games.</p>
+    </div>
+  </footer>
+</body>
+</html>
